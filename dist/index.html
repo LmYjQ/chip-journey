@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="拆开手机、电脑和显卡，探索芯片的微观世界，在虚拟实验室制造通孔并检测缺陷。">
+<meta name="theme-color" content="#0b1914">
+<title>从手机到晶体管 · 芯片制造图谱</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="content.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到内容</a>
+<header class="top" id="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i></span><span>芯片制造图谱<small>SILICON ATLAS</small></span></a>
+    <nav aria-label="主导航"><a href="#explore">拆解探索</a><a href="#fabrication">晶圆制造</a><a href="#inspection">检测技术</a></nav>
+    <a class="button header-lab" href="#lab">进入实验室</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-image"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow hero-label"><span></span> 半导体交互科普</p>
+        <h1 id="hero-title">从手机到<br><em>晶体管</em></h1>
+        <p>拆开手边的设备，深入纳米尺度。看看芯片如何被逐层制造，以及晶圆厂如何发现肉眼看不见的缺陷。</p>
+        <div class="hero-actions"><a href="#explore" class="button primary">开始拆解</a><a href="#lab" class="button secondary">试玩虚拟实验室</a></div>
+      </div>
+      <div class="hero-note"><b></b><span>硅晶圆<br><small>SILICON WAFER</small></span></div>
+    </div>
+  </section>
+  <div class="scale" aria-label="六个探索层级">
+    <div class="wrap scale-inner">
+      <button type="button" data-jump-level="0"><small>厘米级</small><strong>整机</strong></button>
+      <button type="button" data-jump-level="1"><small>厘米级</small><strong>电路板</strong></button>
+      <button type="button" data-jump-level="2"><small>毫米至厘米</small><strong>芯片封装</strong></button>
+      <button type="button" data-jump-level="3"><small>毫米至厘米</small><strong>晶圆与裸片</strong></button>
+      <button type="button" data-jump-level="4"><small>纳米至微米</small><strong>晶体管与互连</strong></button>
+      <a href="#lab"><small>纳米级</small><strong>制造与检测</strong></a>
+    </div>
+  </div>
+  <section id="explore" class="wrap section">
+    <div class="sectionhead"><div><p class="eyebrow">设备拆解</p><h2>挑一台设备，开始拆解</h2></div><p>从外壳一路深入，看看主板上各颗芯片如何分工。三个入口最终汇合到同一片晶圆。</p></div>
+    <div class="device-grid" id="device-grid" aria-label="选择设备"></div>
+    <div class="workbench" id="workbench">
+      <div class="work-top"><p class="eyebrow">拆解工作台</p><div id="levels" class="pills" aria-label="选择拆解层级"></div></div>
+      <div class="work-grid">
+        <div class="device-stage"><canvas id="device-view" width="720" height="440" role="img" aria-label="设备结构示意"></canvas><span class="canvas-label">结构示意 · 比例已简化</span></div>
+        <div class="work-info">
+          <div id="level-copy" aria-live="polite"></div>
+          <div id="level-options" class="pills"></div>
+          <div id="level-detail" aria-live="polite"></div>
+          <div class="work-actions"><button id="level-back" class="button outlined" type="button">上一层</button><button id="level-next" class="button dark" type="button"></button></div>
+        </div>
+      </div>
+    </div>
+    <details class="reference"><summary>比较逻辑芯片、SRAM、DRAM 与 NAND</summary><div id="memory-table"></div><div id="logic-demo" class="logic-demo"><div><h3>试试 CMOS 反相器</h3><p>反相器用一个 PMOS 和一个 NMOS 完成 NOT 运算。</p></div><button class="button outlined" id="logic-toggle" type="button">切换输入</button><p id="logic-output" aria-live="polite"></p></div></details>
+  </section>
+  <section id="fabrication" class="section tinted">
+    <div class="wrap">
+      <div class="sectionhead"><div><p class="eyebrow">晶圆制造</p><h2>在整片晶圆上，逐层制造</h2></div><p>晶圆厂在一片硅上同时制造大量芯片。每一层都要在前一层的基础上加工、对准并检查。</p></div>
+      <div class="stage-grid" id="stage-grid"></div>
+      <h3 class="subheading">九种基础工艺</h3>
+      <div id="process-buttons" class="pills" aria-label="选择工艺"></div><div id="process-copy" class="process-copy" aria-live="polite"></div>
+      <details class="reference"><summary>一颗芯片如何装进手机？</summary><div class="detail-inner"><p>芯片设计 → 晶圆制造 → 晶圆电性测试 → 切割裸片 → 封装 → 封装后测试 → SMT 电路板组装 → 整机组装与测试。晶圆级封装等工艺会调整部分步骤的顺序。</p><p>晶圆（Wafer）包含许多裸片（Die）。封装为裸片提供连接、保护和散热。PCB 是裸电路板，安装元器件后成为 PCBA。SMT 指把器件贴装到电路板上。</p><p>封装技术包括引线键合、倒装、通过中介层横向连接的 2.5D 封装，以及垂直堆叠的 3D 封装。混合键合通过介质与金属直接连接。Chiplet 将功能拆到多个裸片，再在封装中集成。</p></div></details>
+    </div>
+  </section>
+  <section id="lab" class="section lab-section">
+    <div class="wrap">
+      <div class="sectionhead"><div><p class="eyebrow">虚拟晶圆实验室</p><h2>制造一根金属通孔</h2></div><p>选一个掩模和一种缺陷，然后逐步加工。对照两份样本，找出哪种仪器能发现问题。</p></div>
+      <div class="lab">
+        <div id="steps" class="steps" aria-label="实验工序"></div>
+        <div class="lab-body">
+          <div class="lab-visual">
+            <div class="samples"><span><i></i>正常样本</span><span><i></i>实验样本</span></div>
+            <canvas id="lab-view" width="760" height="275" role="img" aria-label="正常及实验样本剖面对比"></canvas>
+            <div id="lab-legend" class="legend"></div>
+          </div>
+          <div class="lab-controls">
+            <label>掩模图形<select id="mask"><option value="single">单通孔</option><option value="pair">成对通孔</option></select></label>
+            <label>注入缺陷<select id="defect"></select></label>
+            <label>检测设备<select id="instrument"></select></label>
+            <div class="lab-actions"><button class="button primary" id="lab-next" type="button">执行下一道工序</button><button class="button secondary" id="lab-reset" type="button">重置</button></div>
+          </div>
+        </div>
+        <div class="lab-report" aria-live="polite"><strong id="step-title"></strong><p id="step-copy"></p></div>
+      </div>
+    </div>
+  </section>
+  <section id="inspection" class="section wrap">
+    <div class="sectionhead"><div><p class="eyebrow">检测技术</p><h2>怎样发现纳米级缺陷？</h2></div><p>先找到异常，再确定尺寸、类型和电学后果。晶圆厂用这些信息追查缺陷根因，调整下一轮工艺。</p></div>
+    <div class="qa-grid" id="qa-grid"></div>
+    <div class="inspection-card">
+      <div><h3>光学与电子束</h3><div id="inspection-tabs" class="pills"></div><div id="inspection-copy" aria-live="polite"></div></div>
+      <div class="calc">
+        <h3>全片扫描需要多久？</h3><p>假设晶圆直径 300 mm，每像素 8 bit。改变像素间距和采集速度，观察理想全片扫描的数据量。</p>
+        <label for="pitch">像素间距 <output id="pitch-value" for="pitch">5 nm</output></label><input id="pitch" type="range" min="2" max="30" value="5">
+        <label for="rate">采集速率 <output id="rate-value" for="rate">1 Gpx/s</output></label><input id="rate" type="range" min="1" max="100" value="1">
+        <div class="calc-metrics" aria-live="polite"><div><b id="calc-data"></b><span>原始图像数据</span></div><div><b id="calc-time"></b><span>理论采集时间</span></div></div>
+      </div>
+    </div>
+    <details class="reference"><summary>查阅制造工序与量测、检测技术的对应关系</summary><div id="inspection-table"></div></details>
+    <details class="reference"><summary>查阅资料来源</summary><div class="detail-inner"><ul><li><a href="https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made">ASML · 芯片如何制造</a></li><li><a href="https://www.asml.com/en/technology/lithography-principles/measuring-accuracy">ASML · 晶圆量测与检测</a></li><li><a href="https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm">TSMC · CoWoS 先进封装</a></li></ul></div></details>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i></span><span>芯片制造图谱<small>SILICON ATLAS</small></span></a><p>从整机拆解到纳米缺陷。</p><a href="#top">返回顶部</a></div></footer>
+</body>
+</html>
