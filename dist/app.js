@@ -62,101 +62,7 @@ function deviceArt(canvas, device, level, detail = 0, opened = false, diced = fa
     ctx.lineWidth = width; ctx.strokeStyle = color; ctx.stroke();
     ctx.lineWidth = 1;
   }
-  function board(x,y,w,h,count,active) {
-    slab(x,y,12,w,h,12,'#3f745e','#244739','#203930','#82b799');
-    const chips = [];
-    for(let i=0;i<count;i++) {
-      const col = i%3, row = Math.floor(i/3);
-      const px = x + 12 + col*(w/3), py = y + 11 + row*(h/2);
-      chips.push([px,py]);
-      for(let j=0;j<4;j++) {
-        const yy = py+4+j*3;
-        line([project(px,yy,13),project(px-7,yy,13),project(px-10,yy+5,13)],'#b7bd76',1);
-        line([project(px+17,yy,13),project(px+24,yy,13),project(px+28,yy+4,13)],'#b7bd76',1);
-      }
-      slab(px,py,21,19,14,9,i===active?'#ebae76':'#233632','#162b23','#152620',i===active?'#ffdd99':'#77ab95');
-    }
-    return chips;
-  }
-
-  if(level===0 || level===1) {
-    if (level === 1) {
-      const layouts = [
-        {base:[-78,-43,156,86], chips:[[-37,-27,31,27],[4,-26,27,21],[40,-24,25,22],[-65,-29,18,25],[-9,13,17,13],[27,14,22,14]]},
-        {base:[-64,-62,132,124],chips:[[-47,-17,36,36],[-47,-17,36,36],[-1,-45,11,86],[17,10,42,15]]},
-        {base:[-94,-39,181,77],chips:[[-32,-18,40,37],[16,-25,22,18],[50,-21,19,55]]}
-      ];
-      const {base,chips} = layouts[device];
-      slab(base[0],base[1],8,base[2],base[3],14,'#3e7059','#254737','#1b382d','#83b69b');
-      if (device === 0) {
-        slab(-70,0,12,27,30,4,'#9bad9d','#6c8473','#536f69');
-        slab(52,-9,13,23,37,5,'#699181','#436252','#335545');
-      }
-      if (device === 1) {
-        slab(-52,-23,13,45,46,7,'#9a9c87','#535a4d','#6b735f');
-        for (const x of [12,24,36]) slab(x,-48,13,5,45,3,'#647a59','#4b6250','#577554');
-        slab(-52,35,13,63,11,4,'#b8ac85','#706748','#87785c');
-      }
-      if (device === 2) {
-        slab(-99,-42,20,7,81,29,'#849f92','#4d6d62','#607e71');
-        for (const [x,y] of [[-62,-13],[-49,12],[16,2],[17,25],[-17,25]]) {
-          slab(x,y,16,19,12,6,'#253631','#132820','#153026','#76a692');
-        }
-      }
-      chips.forEach(([x,y,w,h],i) => {
-        if (device === 1 && i === 1) return;
-        const active = i === detail || (device === 1 && i === 0 && detail === 1);
-        for(let j=0;j<4;j++) {
-          const yy = y+h/5*(j+1);
-          line([project(x,yy,10),project(x-6,yy,10),project(x-10,yy+4,10)],'#b7bd76',1);
-        }
-        slab(x,y,24,w,h,10,active?'#ebae76':'#253631','#26332d','#162820',active?'#ffdd99':'#77ab95');
-        if (device === 1 && i === 0 && detail === 1) slab(x+5,y+4,26,11,28,4,'#c3adcf','#86668a','#86668a');
-      });
-      const [x,y,w,h] = chips[detail];
-      const [px,py] = project(x+w/2,y+h/2,26);
-      line([[px,py],[px,py-29],[px+28,py-41]],'#f1b17a',1.5);
-      textAt(ctx,devices[device].parts[detail][0],px+28,py-49,'#f8c89d');
-      return;
-    }
-
-    if(device===0) {
-      slab(-68,-44,1,128,85,11,'#1e372e','#244a3b','#152c23','#70a28a');
-      if(opened) {
-        board(-60,-38,49,71,3,0);
-        slab(-11,-34,17,65,63,9,'#556d61','#2e4e3e','#1e362a','#89a88e');
-        textAt(ctx,'电池',405,272);
-      }
-      const height = opened ? 135 : 16;
-      slab(-68,-44,height,128,85,10,'#274e44','#25473b','#182f27','#79af9b');
-      slab(-63,-39,height+1,118,75,2,'#396d61','#294b3f','#2b5345','#5e9482');
-      for(let i=0;i<5;i++) line([project(-54+i*15,-34,height+4),project(43,-34+i*12,height+4)],'#4b8173');
-      slab(-62,-14,height+4,4,24,2,'#152d24','#192c24','#192c24','#6fa08d');
-    } else if(device===1) {
-      slab(-76,-53,0,147,107,16,'#4f7162','#35584a','#234539','#8db7a2');
-      if(opened) board(-68,-47,126,95,4,0);
-      const z = opened ? 124 : 15;
-      slab(-76,-53,z,147,107,12,'#213d35','#2e5848','#1e382e','#6ea28d');
-      for(let i=0;i<5;i++) line([project(-55,-22+i*11,z+1),project(48,-22+i*11,z+1)],'#45665a');
-      for(let i=0;i<3;i++) disk(ctx,...project(53,-35+i*11,z+2),3,'#bbefb9');
-    } else {
-      const z = opened ? 94 : 25;
-      board(-86,-30,150,67,3,0);
-      slab(-98,-30,24,10,67,35,'#91aa9d','#587a68','#6c8d7b','#b0cbb9');
-      slab(-86,-31,z,150,70,21,'#283d38','#192c26','#1a3228','#75998b');
-      for(const x of [-50,24]) {
-        const [cx,cy] = project(x,4,z+1);
-        ctx.save(); ctx.translate(cx,cy);ctx.scale(1,.7);
-        disk(ctx,0,0,44,'#151f1d');
-        for(let i=0;i<8;i++) {
-          ctx.rotate(Math.PI/4);
-          polygon(ctx,[[3,-9],[10,-40],[23,-32],[13,-9]],'#4c695e');
-        }
-        disk(ctx,0,0,11,'#77a68c');ctx.restore();
-      }
-    }
-    return;
-  }
+  if (level < 2) return drawHardware(canvas, device, level, detail, opened);
   if (level === 2) {
     const copper = ['#e1ad75','#906049','#b77b58','#f2c594'];
     const glass = ['#8db6d4','#50768e','#618ba3','#bdd9e7'];
@@ -301,6 +207,24 @@ function deviceArt(canvas, device, level, detail = 0, opened = false, diced = fa
   }
 }
 
+const memories = [
+  ['SRAM 缓存','六个晶体管锁存一位','通常和处理器共用 CMOS 工艺。将六个晶体管排成重复单元，用局部互连组成反馈回路。','相邻晶体管的阈值差异会影响读写稳定性。降低电压，测试哪些位最先出错。'],
+  ['DRAM 内存','一个晶体管配一个电容','先做访问晶体管，再刻出又深又窄的电容孔。用原子层沉积让高介电常数薄膜均匀覆盖孔壁，在有限面积内储存更多电荷。','孔底过窄会减小电容，介质缺陷会加快漏电。写入后延长刷新间隔，测量数据能保持多久。'],
+  ['3D NAND 闪存','让一条垂直沟道穿过多层存储单元','交替沉积多层薄膜，刻出贯穿堆叠的沟道孔，再沿孔壁形成电荷俘获层和沟道。阶梯状接触区把各层字线分别引出。','孔越深，越难保持上下同宽。比较不同层的阈值电压分布，并反复擦写测试寿命。'],
+  ['HBM 堆叠内存','将多片 DRAM 垂直连接','每片仍要制作 DRAM 电容。另需形成硅通孔、填铜、减薄晶圆并对准键合，让数据能在裸片之间并行传输。','除单片保持时间外，还要测试层间通路的电阻与连通性。一个接点错位就可能断开一条数据线。']
+];
+function compareProcess(index) {
+  setPill('memory-options',index);
+  const logic = [devices[state.device].parts[0][0]+' 计算逻辑','把晶体管连成运算电路','先形成沟道、栅极和源漏，再刻接触孔并填入导体。反复制作金属线和通孔，把不同逻辑门接起来。','栅长偏差会改变开关速度，通孔偏移会增加电阻。用测试电路测延迟和漏电。'];
+  const storage = [...memories[index]];
+  if(index===1) storage[0]=['LPDDR5 手机内存','DDR4 电脑内存','GDDR6X 显存'][state.device];
+  if(index===3) storage[0]+='（扩展示例）';
+  get('process-pair').innerHTML = [logic,storage].map(([name,goal,make,test]) =>
+    `<article><strong>${name}</strong><h4>${goal}</h4><b>如何加工</b><p>${make}</p><b>怎样检验</b><p>${test}</p></article>`).join('');
+}
+get('memory-options').innerHTML=pills(memories,1);
+onOption('memory-options',compareProcess);
+let comparisonRoute;
 function renderExplore() {
   const device = devices[state.device];
   const [partName,partDescription] = device.parts[state.part];
@@ -320,7 +244,18 @@ function renderExplore() {
   setPill('levels',state.level);
   const routeName = kind === 'hbm' ? 'HBM' : partName;
   const route = state.level >= 2 ? `<p class="route-label">${device.name} / ${routeName}</p>` : '';
-  get('level-copy').innerHTML = `${route}<h3>${copy[0]}</h3><p>${copy[1]}</p>`;
+  const model = hardwareModels[state.device];
+  const hardware = state.level < 2;
+  get('view-tools').hidden = !hardware;
+  document.querySelector('.canvas-label').textContent = state.level===1 ? `点选元件 · ${partName} 已选中 · 布局与走线为示意` : '结构示意 · 比例已简化';
+  get('device-view').classList.toggle('interactive',hardware);
+  const source = hardware ? `<a class="model-link" href="${model.url}" target="_blank" rel="noopener">${model.name} · ${model.source} ↗</a>` : '';
+  get('level-copy').innerHTML = `${route}<h3>${copy[0]}</h3>${source}<p>${state.level===1 ? model.note : copy[1]}</p>`;
+  const currentRoute = `${state.device}/${kind}`;
+  if (currentRoute !== comparisonRoute) {
+    comparisonRoute = currentRoute;
+    compareProcess(({sram:0,nand:2,ssd:2,hbm:3,cpu:0})[kind] ?? 1);
+  }
   const options = state.level === 1 ? device.parts :
     state.level === 2 && canCompare ? ['独立封装',...packageComparison] : null;
   const active = state.level === 1 ? state.part : state.packageMode;
@@ -339,6 +274,7 @@ function renderExplore() {
     chip.micro[2]
   ][state.level];
   get('level-detail').innerHTML = (details[state.level] ? `<p>${details[state.level]}</p>` : '') +
+    (state.level===1 ? '<a class="model-link" href="#compare">对比计算与存储工艺 ↓</a>' : '') +
     (labels ? `<ul class="structure-key" aria-label="图中结构">${labels.map(name=>`<li>${name}</li>`).join('')}</ul>` : '');
   get('level-back').disabled = state.level === 0;
   get('level-next').textContent = [
@@ -353,12 +289,13 @@ function selectLevel(index) {
   renderExplore();
 }
 get('device-grid').innerHTML = devices.map(({name,subtitle},i) => button(
-  `<canvas width="310" height="190" aria-hidden="true"></canvas><b>${name}</b><small>${subtitle}</small>`,
+  `<canvas width="620" height="380" aria-hidden="true"></canvas><b>${name}</b><small>${subtitle}</small>`,
   `class="device-card" data-index="${i}" aria-pressed="false"`
 )).join('');
 [...get('device-grid').children].forEach((card,i) => deviceArt(card.querySelector('canvas'),i,0));
 get('levels').innerHTML = pills(levels,0);
 onOption('device-grid', i => {
+  resetCamera();
   Object.assign(state,{device:i,part:0,packageMode:0,opened:false,diced:false});
   selectLevel(0);
   get('workbench').scrollIntoView({block:'start'});
@@ -386,6 +323,9 @@ get('level-next').addEventListener('click', () => {
   else { selectLevel(state.level + 1); return; }
   renderExplore();
 });
+bindCamera(get('device-view'),get('view-tools'), () => {
+  if(state.level<2) deviceArt(get('device-view'),state.device,state.level,state.part,state.opened);
+}, index => get('level-options').children[index]?.click());
 renderExplore();
 
 get('memory-table').innerHTML = table(['芯片','单元结构','工作原理','断电后仍保存','制造与检测关注点'],memory);

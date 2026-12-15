@@ -8,6 +8,7 @@
 <title>从手机到晶体管 · 芯片制造图谱</title>
 <link rel="stylesheet" href="styles.css">
 <script defer src="content.js"></script>
+<script defer src="hardware.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -16,7 +17,7 @@
   <div class="wrap top-inner">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i></span><span>芯片制造图谱<small>SILICON ATLAS</small></span></a>
     <nav aria-label="主导航"><a href="#explore">拆解探索</a><a href="#fabrication">晶圆制造</a><a href="#inspection">检测技术</a></nav>
-    <a class="button header-lab" href="#lab">进入实验室</a>
+    <div class="release-group"><a class="button header-lab" href="#lab">进入实验室</a><div class="release"><b>v1.2.0</b> · 更新于<time datetime="2026-12-15T16:54:00+08:00">2026-12-15 16:54 北京时间</time></div></div>
   </div>
 </header>
 <main id="main">
@@ -48,7 +49,7 @@
     <div class="workbench" id="workbench">
       <div class="work-top"><p class="eyebrow">拆解工作台</p><div id="levels" class="pills" aria-label="选择拆解层级"></div></div>
       <div class="work-grid">
-        <div class="device-stage"><canvas id="device-view" width="720" height="440" role="img" aria-label="设备结构示意"></canvas><span class="canvas-label">结构示意 · 比例已简化</span></div>
+        <div class="device-stage"><canvas id="device-view" width="1440" height="880" role="img" aria-label="设备结构示意"></canvas><div id="view-tools"><span>拖动旋转</span><button aria-label="缩小">−</button><button aria-label="放大">＋</button><button>俯视</button><button>复位</button></div><span class="canvas-label">结构示意 · 比例已简化</span></div>
         <div class="work-info">
           <div id="level-copy" aria-live="polite"></div>
           <div id="level-options" class="pills"></div>
@@ -57,7 +58,13 @@
         </div>
       </div>
     </div>
-    <details class="reference"><summary>比较逻辑芯片、SRAM、DRAM 与 NAND</summary><div id="memory-table"></div><div id="logic-demo" class="logic-demo"><div><h3>试试 CMOS 反相器</h3><p>反相器用一个 PMOS 和一个 NMOS 完成 NOT 运算。</p></div><button class="button outlined" id="logic-toggle" type="button">切换输入</button><p id="logic-output" aria-live="polite"></p></div></details>
+    <section class="compare" id="compare"><h3>计算芯片和存储芯片，制造时差在哪？</h3>
+      <p>两类芯片都要光刻、沉积和刻蚀。换一种存储单元，看看同一道工序要做出什么结构。</p>
+      <div id="memory-options" class="pills" aria-label="选择对比的存储单元"></div>
+      <div id="process-pair" aria-live="polite"></div>
+      <a href="https://www.lamresearch.com/product/flex-product-family/" target="_blank" rel="noopener">工艺资料 · Lam Research 介质刻蚀 ↗</a>
+    </section>
+    <details class="reference"><summary>存储原理速查与 CMOS 反相器实验</summary><div id="memory-table"></div><div id="logic-demo" class="logic-demo"><div><h3>试试 CMOS 反相器</h3><p>反相器用一个 PMOS 和一个 NMOS 完成 NOT 运算。</p></div><button class="button outlined" id="logic-toggle" type="button">切换输入</button><p id="logic-output" aria-live="polite"></p></div></details>
   </section>
   <section id="fabrication" class="section tinted">
     <div class="wrap">
