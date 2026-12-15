@@ -17,7 +17,7 @@
   <div class="wrap top-inner">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i></span><span>芯片制造图谱<small>SILICON ATLAS</small></span></a>
     <nav aria-label="主导航"><a href="#explore">拆解探索</a><a href="#fabrication">晶圆制造</a><a href="#inspection">检测技术</a></nav>
-    <div class="release-group"><a class="button header-lab" href="#lab">进入实验室</a><div class="release"><b>v1.2.0</b> · 更新于<time datetime="2026-12-15T16:54:00+08:00">2026-12-15 16:54 北京时间</time></div></div>
+    <div class="release-group"><a class="button header-lab" href="#lab">进入实验室</a><div class="release"><b>v1.3.0</b> · 更新于<time datetime="2026-12-15T17:08:00+08:00">2026-12-15 17:08 北京时间</time></div></div>
   </div>
 </header>
 <main id="main">
@@ -59,10 +59,15 @@
       </div>
     </div>
     <section class="compare" id="compare"><h3>计算芯片和存储芯片，制造时差在哪？</h3>
-      <p>两类芯片都要光刻、沉积和刻蚀。换一种存储单元，看看同一道工序要做出什么结构。</p>
+      <p>以手机拍照为例，看看三种处理器怎样分工。它们可以集成在同一颗 SoC 里，也可以各自做成芯片。</p>
+      <h4 class="choice-title">计算芯片 · 选择一种典型结构</h4>
+      <div id="compute-options" aria-label="选择计算架构"></div>
+      <p id="compute-story" aria-live="polite"></p>
+      <h4 class="choice-title">存储芯片 · 选择对比对象</h4>
       <div id="memory-options" class="pills" aria-label="选择对比的存储单元"></div>
+      <p class="process-note">CPU、GPU 和 NPU 可以采用同一种 CMOS 制程。三者的差异主要体现在晶体管组成哪些电路、如何布线和供电。存储器的工艺还取决于用什么结构保存一位数据。</p>
       <div id="process-pair" aria-live="polite"></div>
-      <a href="https://www.lamresearch.com/product/flex-product-family/" target="_blank" rel="noopener">工艺资料 · Lam Research 介质刻蚀 ↗</a>
+      <a href="https://docs.cloud.google.com/tpu/docs/system-architecture-tpu-vm" target="_blank" rel="noopener">架构资料 · CPU、GPU 与 TPU ↗</a>　<a href="https://www.lamresearch.com/product/flex-product-family/" target="_blank" rel="noopener">工艺资料 · 介质刻蚀 ↗</a>
     </section>
     <details class="reference"><summary>存储原理速查与 CMOS 反相器实验</summary><div id="memory-table"></div><div id="logic-demo" class="logic-demo"><div><h3>试试 CMOS 反相器</h3><p>反相器用一个 PMOS 和一个 NMOS 完成 NOT 运算。</p></div><button class="button outlined" id="logic-toggle" type="button">切换输入</button><p id="logic-output" aria-live="polite"></p></div></details>
   </section>

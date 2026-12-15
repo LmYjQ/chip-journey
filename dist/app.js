@@ -213,15 +213,58 @@ const memories = [
   ['3D NAND 闪存','让一条垂直沟道穿过多层存储单元','交替沉积多层薄膜，刻出贯穿堆叠的沟道孔，再沿孔壁形成电荷俘获层和沟道。阶梯状接触区把各层字线分别引出。','孔越深，越难保持上下同宽。比较不同层的阈值电压分布，并反复擦写测试寿命。'],
   ['HBM 堆叠内存','将多片 DRAM 垂直连接','每片仍要制作 DRAM 电容。另需形成硅通孔、填铜、减薄晶圆并对准键合，让数据能在裸片之间并行传输。','除单片保持时间外，还要测试层间通路的电阻与连通性。一个接点错位就可能断开一条数据线。']
 ];
+const processors = [
+  {
+    name:'CPU 中央处理器', goal:'让有先后依赖的指令尽快完成',
+    layout:'分支预测与指令调度', groups:2, lanes:2, unit:'执行单元', cache:'多级缓存',
+    story:'按下快门时，CPU 检查相机状态、选择拍摄模式，再调度后续任务。典型高性能核心用分支预测猜测下一步，乱序调度器先执行已经备好数据的指令。缓存让核心更快取到常用数据。',
+    make:'在硅上形成晶体管，再用接触孔和多层金属线连成控制电路、运算单元和缓存。为了提高主频，要缩短最慢信号路径上的连线，控制时钟到达各处的时间差。',
+    test:'在不同电压和频率下运行有依赖关系的指令，检查结果。若信号在下一个时钟到来时还没传到，处理器就可能算错。'
+  },
+  {
+    name:'GPU 图形处理器', goal:'让大量数据同时接受相似的运算',
+    layout:'线程组调度', groups:4, lanes:8, unit:'并行运算通道', cache:'共享缓存与显存接口',
+    story:'给取景画面加滤镜时，GPU 可以让大量线程分别处理不同像素。每组线程共享指令调度，多个计算簇同时工作。若同组像素要走不同的判断分支，部分通道就可能暂时闲置。',
+    make:'在版图上重复排列计算簇，每簇配有寄存器和局部存储。用多层金属互连把它们接到缓存和内存控制器，并铺设足够宽的供电网络，支撑大量单元同时开关。',
+    test:'让多个计算簇同时运行已知图形或矩阵任务，逐块核对结果。满载测试还能暴露局部供电压降造成的时序错误。'
+  },
+  {
+    name:'NPU 神经网络处理器', goal:'让同一批数据参与多次乘加',
+    layout:'片上缓冲 · 权重与输入', groups:1, lanes:32, unit:'乘加阵列', cache:'累加与激活单元',
+    story:'识别照片中的人像时，神经网络要反复把图像特征与权重相乘再相加。以脉动阵列为例，相邻单元逐拍传递数据，减少反复读写内存的次数。GPU 也能做矩阵运算，NPU 通常为这类数据流配置专用硬件。',
+    make:'把乘加单元排成规则阵列，用短线连接相邻单元，在阵列边缘布置 SRAM 缓冲区。设计金属布线时，要让每行、每列都能按时收到数据。',
+    test:'输入已知矩阵，按芯片规定的数值精度核对每个输出。若某一整列持续算错，可以进一步检查该列共享的数据通路。'
+  }
+];
+function architectureButton(chip,index) {
+  const cells = '<i></i>'.repeat(chip.lanes);
+  const group = `<span class="compute-group">${cells}</span>`;
+  return button(`<strong>${chip.name.replace(' ',' <span>')}</span></strong>
+    <span class="floorplan"><span>${chip.layout}</span>
+    <span class="unit-grid">${group.repeat(chip.groups)}</span>
+    <span>${chip.unit}</span><span>${chip.cache}</span></span>`,
+    `data-index="${index}" aria-pressed="false"`);
+}
+let processorIndex = 0;
+let memoryIndex = 1;
 function compareProcess(index) {
+  memoryIndex = index;
+  setPill('compute-options',processorIndex);
   setPill('memory-options',index);
-  const logic = [devices[state.device].parts[0][0]+' 计算逻辑','把晶体管连成运算电路','先形成沟道、栅极和源漏，再刻接触孔并填入导体。反复制作金属线和通孔，把不同逻辑门接起来。','栅长偏差会改变开关速度，通孔偏移会增加电阻。用测试电路测延迟和漏电。'];
+  const chip = processors[processorIndex];
+  get('compute-story').textContent = chip.story;
+  const logic = [chip.name,chip.goal,chip.make,chip.test];
   const storage = [...memories[index]];
   if(index===1) storage[0]=['LPDDR5 手机内存','DDR4 电脑内存','GDDR6X 显存'][state.device];
   if(index===3) storage[0]+='（扩展示例）';
   get('process-pair').innerHTML = [logic,storage].map(([name,goal,make,test]) =>
     `<article><strong>${name}</strong><h4>${goal}</h4><b>如何加工</b><p>${make}</p><b>怎样检验</b><p>${test}</p></article>`).join('');
 }
+get('compute-options').innerHTML=processors.map(architectureButton).join('');
+onOption('compute-options',index=>{
+  processorIndex=index;
+  compareProcess(memoryIndex);
+});
 get('memory-options').innerHTML=pills(memories,1);
 onOption('memory-options',compareProcess);
 let comparisonRoute;
@@ -253,6 +296,7 @@ function renderExplore() {
   get('level-copy').innerHTML = `${route}<h3>${copy[0]}</h3>${source}<p>${state.level===1 ? model.note : copy[1]}</p>`;
   const currentRoute = `${state.device}/${kind}`;
   if (currentRoute !== comparisonRoute) {
+    if (comparisonRoute?.split('/')[0] !== String(state.device)) processorIndex = state.device===2 ? 1 : 0;
     comparisonRoute = currentRoute;
     compareProcess(({sram:0,nand:2,ssd:2,hbm:3,cpu:0})[kind] ?? 1);
   }

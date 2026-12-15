@@ -23,6 +23,34 @@
 .compare{margin:38px 0 22px;scroll-margin-top:100px}
 .compare h3{font-size:clamp(1.25rem,2.1vw,1.7rem)}
 .compare>p{color:var(--muted);margin:8px 0 16px}
+.choice-title{margin:24px 0 10px;font-size:1rem}
+#compute-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#compute-options button{padding:14px;border-radius:10px;background:#fff;color:var(--ink);border:1px solid #c8d7cd;text-align:left}
+#compute-options button:hover{border-color:#518767}
+#compute-options button[aria-pressed=true]{background:#e0f1e4;box-shadow:inset 0 0 0 1px #367552;border-color:#367552}
+#compute-options button[aria-pressed=true] strong:after{content:'✓';float:right;color:#246847}
+.floorplan{display:grid;gap:5px;margin-top:10px;padding:10px;background:#152e26;border-radius:6px;text-align:center;color:#dbefde;font-size:.8rem}
+.floorplan>span:first-child,.floorplan>span:last-child{background:#335647;padding:3px;border-radius:3px}
+.unit-grid,.compute-group{display:grid;grid-auto-flow:column;gap:5px}
+.unit-grid{height:62px}
+.compute-group{border:1px solid #76a48a;border-radius:3px;padding:4px;gap:3px}
+.compute-group i{background:#9ad5ac;border-radius:2px}
+[data-index="1"] .compute-group{grid-template-rows:repeat(4,1fr)}
+[data-index="2"] .compute-group{grid-template-rows:repeat(4,1fr);background:repeating-linear-gradient(0deg,transparent 0 6px,#9b8859 6px 7px,transparent 7px 13px)}
+[data-index="2"] .compute-group i{background:#efbd80}
+#compute-story{background:#edf4ee;border-left:3px solid #528866;padding:14px 18px;color:#244535;margin-top:12px}
+.compare .process-note{font-size:.92rem;margin-top:14px}
+@media(max-width:740px){
+  #compute-options{gap:6px}
+  #compute-options button{padding:6px 3px;text-align:center;font-size:.78rem}
+  #compute-options strong{display:block;line-height:1.4;min-height:3em}
+  #compute-options strong span{display:block;font-size:.68rem}
+  #compute-options button[aria-pressed=true] strong:after{display:none}
+  .floorplan{font-size:.68rem;padding:4px;gap:3px}
+  .floorplan>span:not(.unit-grid){display:grid;align-items:center;min-height:3.6em;line-height:1.3}
+  .compute-group,.unit-grid{gap:2px}
+  .compute-group{padding:1px}
+}
 #process-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 5px}
 #process-pair article{padding:22px;background:#e8f2e9;border-top:3px solid #538869;border-radius:4px 4px 10px 10px}
 #process-pair article+article{background:#f6efe4;border-color:#bc8954}
