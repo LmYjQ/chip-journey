@@ -17,7 +17,7 @@
   <div class="wrap top-inner">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i></span><span>芯片制造图谱<small>SILICON ATLAS</small></span></a>
     <nav aria-label="主导航"><a href="#explore">拆解探索</a><a href="#fabrication">晶圆制造</a><a href="#inspection">检测技术</a></nav>
-    <div class="release-group"><a class="button header-lab" href="#lab">进入实验室</a><div class="release"><b>v1.4.0</b> · 更新于<time datetime="2026-12-16T16:03:00+08:00">2026-12-16 16:03 北京时间</time></div></div>
+    <div class="release-group"><a class="button header-lab" href="#lab">进入实验室</a><div class="release"><b>v1.5.0</b> · 更新于<time datetime="2026-12-16T16:15:00+08:00">2026-12-16 16:15 北京时间</time></div></div>
   </div>
 </header>
 <main id="main">
@@ -44,7 +44,7 @@
     </div>
   </div>
   <section id="explore" class="wrap section">
-    <div class="sectionhead"><div><p class="eyebrow">设备拆解</p><h2>挑一台设备，开始拆解</h2></div><p>从外壳一路深入，看看主板上各颗芯片如何分工。选中一颗芯片，继续看它的封装、裸片和内部结构。</p></div>
+    <div class="sectionhead"><div><p class="eyebrow">设备拆解</p><h2>挑一台设备，开始拆解</h2></div><p>对照 iPhone 的叠层内存、MacBook 的统一内存和独立显卡的显存。点选主板上的芯片，逐层放大到晶体管。</p></div>
     <div class="device-grid" id="device-grid" aria-label="选择设备"></div>
     <div class="workbench" id="workbench">
       <div class="work-top"><p class="eyebrow">拆解工作台</p><div id="levels" class="pills" aria-label="选择拆解层级"></div></div>
@@ -64,7 +64,7 @@
         <article><h4>CPU · 逻辑电路</h4><canvas width="640" height="452" role="img" aria-label="硅表面的晶体管通过接触孔连接上方多层金属线"></canvas>
           <p><b>上面一层层的是导线。</b>在硅表面附近形成晶体管，栅极控制源极和漏极之间的电流。绝缘层把金属线隔开，填入金属的通孔只在需要的位置接通上下两层。</p>
           <p>沿着一条线看，一个晶体管的输出能控制另一个晶体管的栅极。这样连成逻辑门，再组合成加法器。多一层布线，就多一层可用的连接空间。</p></article>
-        <article><h4>内存条 · DRAM 颗粒</h4><canvas width="640" height="452" role="img" aria-label="每个访问晶体管接一个高而窄的电容，电容由两层电极夹着介质组成"></canvas>
+        <article><h4>统一内存 · DRAM 颗粒</h4><canvas width="640" height="452" role="img" aria-label="每个访问晶体管接一个高而窄的电容，电容由两层电极夹着介质组成"></canvas>
           <p><b>竖起来的是存电荷的电容。</b>典型 DRAM 用一个访问晶体管和一个电容存一位。先做晶体管，再刻出深孔，沿孔壁依次形成电极、绝缘介质和另一侧电极。</p>
           <p>把电容做高，就能在相同占地内增加电极相对面积，存下更多电荷。电荷会逐渐泄漏，所以要定期刷新。一个电容做得再高，仍服务于这一位。</p></article>
         <article><h4>固态硬盘 · 3D NAND 闪存</h4><canvas width="640" height="452" role="img" aria-label="多层字线围绕垂直沟道，各高度形成独立的存储单元"></canvas>
@@ -74,7 +74,7 @@
       <p class="cut-caption">典型局部剖面，尺寸与层数已简化。三者都有金属互连，图中突出各自最有代表性的结构。</p>
       <h4 class="choice-title">一片晶圆、几层薄膜、几片芯片，怎么区分？</h4>
       <p>晶圆是加工时用的整片硅。上图的各层是在同一块裸片内逐步做出来的。晶圆测试后切成许多裸片，再把多片裸片上下叠在一个封装里，就是另一种堆叠，例如 HBM。一个 SSD 闪存封装可以同时有这两种堆叠。</p>
-      <p>内存条和 SSD 还包括电路板等部件。机械硬盘（HDD）把数据写在磁性盘片上，其中的控制芯片才来自晶圆。</p>
+      <p>MacBook Air 的 DRAM 与 M5 共用封装，NAND 则焊在逻辑板上。机械硬盘（HDD）把数据写在磁性盘片上，其中的控制芯片才来自晶圆。</p>
       <a href="https://newsroom.lamresearch.com/2015-07-13-Lam-Research-Launches-Flex-TM-G-Series-for-High-Aspect-Ratio-Dielectric-Etch" target="_blank" rel="noopener">工艺资料 · DRAM 电容孔与 3D NAND 沟道孔 ↗</a>
       <details class="reference"><summary>继续比较 CPU、GPU、NPU 架构与四种存储工艺</summary>
       <div class="detail-inner">

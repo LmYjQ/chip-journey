@@ -1,9 +1,9 @@
 'use strict';
 
 const hardwareModels = [
-  {name:'Google Pixel 6 Pro',source:'iFixit 拆解',url:'https://www.ifixit.com/News/55239/pixel-6-pro-teardown-google-actually-did-something-right',note:'从三摄模组沿主板找到 Tensor 和 LPDDR5。为便于点选，图中将上下叠放的处理器和内存错开展示，主板两面的器件合并到同一视图。'},
-  {name:'MSI MAG B550 TOMAHAWK',source:'主板手册',url:'https://download.msi.com/archive/mnu_exe/mb/MAGB550TOMAHAWK.pdf#page=25',note:'AM4 插座右边是四条 DDR4 插槽，下方是两处 M.2 接口。图中装了一块 SSD。选 SRAM 时会亮起 CPU，因为缓存就在处理器内部。'},
-  {name:'RTX 3080 Founders Edition',source:'拆解图',url:'https://www.tomshardware.com/reviews/nvidia-geforce-rtx-3080-review',note:'这张 10 GB 显卡左右各有四颗 GDDR6X，上下各一颗。两侧是供电电路，板尾的三角缺口为散热气流留出空间。HBM 可在封装层另行对比。'}
+  {name:'iPhone 17 Pro',source:'iFixit 芯片识别',url:'https://www.ifixit.com/Teardown/iPhone%2B17%2BPro%2BChip%2BID/196117',note:'三摄旁是 A19 Pro 和叠在它上方的 LPDDR5X。为方便点选，图中将上下两层错开展示，并把不同板面的元件放在同一视图。'},
+  {name:'MacBook Air 13 英寸（M5，2026）',source:'Apple 维修手册',url:'https://support.apple.com/en-us/125721',note:'找到中央的 M5 封装。旁边的统一内存供 CPU、GPU 等共同访问，右侧的 NAND 则负责长期存储。选 SRAM 时会亮起 M5，缓存位于芯片内部。'},
+  {name:'GeForce RTX 5090 Founders Edition',source:'PCB 拆解',url:'https://www.tomshardware.com/pc-components/gpus/more-geforce-rtx-5090-founders-edition-mysteries-revealed-backside-of-the-pcb',note:'三块电路板分别承担核心运算、显示输出和 PCIe 连接。中间主板上的 16 颗 GDDR7 合计 32 GB，围绕 GB202 排列。HBM 是另一种封装示例。'}
 ];
 const camera = {};
 function resetCamera() {
@@ -57,7 +57,7 @@ function drawHardware(canvas,device,level,part,opened) {
   const main=canvas.id==='device-view';
   if(main) targets=[];
   const board=level===1;
-  const [width,height]=[[510,235],[292,365],[board||opened?430:550,245]][device];
+  const [width,height]=[[510,235],[480,board?160:324],[board||opened?480:550,260]][device];
   const {angle,tilt,zoom}=camera;
   const c=Math.cos(angle),s=Math.sin(angle),pitch=Math.cos(tilt),rise=Math.sin(tilt);
   const extentX=Math.abs(c)*width+Math.abs(s)*height;
@@ -114,122 +114,129 @@ function drawHardware(canvas,device,level,part,opened) {
     for(const [radius,color] of [[.49,steel],[.44,'#11171b'],[.32,'#303c50'],[.26,'#090e1a'],[.15,'#253657']]) disk(ctx,x+w/2,y+w/2,w*radius,color);
     disk(ctx,x+w*.43,y+w*.4,w*.05,'#96ccdf');
   }
-  let shape=box(0,0,width,height);
+  let shape;
   if(device===0) {
-    shape=[[8,8],[489,8],[489,63],[448,63],[448,83],[176,83],[176,226],[8,226]];
+    shape=[[8,8],[490,8],[490,70],[448,70],[448,85],[229,85],[229,226],[8,226]];
     if(!board) {
       extrude(box(-4,-4,518,243),-3,14,'#384448',steel);
-      component(181,89,261,134,6,'#252e33','Li-ion');
-      component(449,76,49,145,8,black,'USB-C');
+      component(237,93,205,130,6,'#252e33','Li-ion');
+      component(449,80,49,141,8,black,'USB-C');
     }
-    for(let i=0;i<3;i++) component(20,19+i*68,60,60,16,black,'',3,lens);
-    component(92,23,71,69,7,black,'Tensor',0);
-    component(98,100,61,49,6,black,'LPDDR5',1);
-    component(188,22,78,49,6,black,'UFS',2);
-    component(98,163,43,41,5,black,'PMIC',4);
-    component(298,20,45,40,4,black,'RF',5);
-    for(const x of [353,397,444]) component(x,16,36,35,5,steel,'',-1,metal);
-    for(const x of [278,352,393]) component(x,65,32,10,4,black,'',-1,fins);
+    for(const [x,y] of [[17,17],[17,94],[80,56]]) component(x,y,66,66,16,black,'',3,lens);
+    component(151,20,70,67,7,black,'A19 Pro',0);
+    component(151,96,70,48,6,black,'LPDDR5X',1);
+    component(242,20,70,49,6,black,'NAND',2);
+    component(155,164,52,42,5,black,'PMIC',4);
+    component(336,20,45,40,4,black,'RF',5);
+    for(const x of [396,441]) component(x,16,36,39,5,steel,'',-1,metal);
+    for(const x of [24,63,102]) component(x,185,32,12,4,black,'',-1,fins);
   } else if(device===1) {
-    if(!board) extrude(box(-15,-12,322,389),-4,51,'#344145');
-    for(let i=0;i<6;i++) component(-4,14+i*28,34,25,25,steel,'',-1,metal);
-    component(34,20,30,120,23,black,'',-1,fins);
-    component(71,7,106,23,19,black,'',-1,fins);
-    for(let i=0;i<8;i++) component(69,46+i*13,10,10,8,'#667276');
-    component(88,53,87,87,12,'#c3c9c7','AM4',part===1?1:0,(x,y)=>{
-      rect(ctx,x+5,y+5,77,77,'#25615a');metal(x+10,y+10,67,67);
-    });
-    for(let i=0;i<4;i++) component(192+i*16,12,12,160,i%2?24:10,i%2?'#245646':black,'',2,(x,y)=>{
-      rect(ctx,x+5,y,2,160,gold);
-      if(i%2) for(let j=0;j<8;j++) rect(ctx,x+1,y+6+j*19,10,15,black);
-      for(const end of [y,y+154]) rect(ctx,x,end,12,6,steel);
-    });
-    component(265,64,20,88,14,black,'',-1,(x,y)=>{
-      for(let j=0;j<12;j++) for(let k=0;k<2;k++) rect(ctx,x+3+k*8,y+3+j*7,5,5,'#667071');
-    });
-    component(52,165,124,27,6,'#316355','',3,(x,y)=>{
-      for(let j=0;j<4;j++) rect(ctx,x+5+j*29,y+3,24,21,black);
-      textAt(ctx,'SSD',x+74,y+16,'#fff',8);
-    });
-    for(const y of [207,288]) component(46,y,161,14,13,y===207?steel:black,'',-1,(x,y)=>rect(ctx,x+4,y+5,151,4,'#161a1f'));
-    component(53,253,122,24,5,black,'M.2');
-    component(217,221,66,65,15,'#374148','B550',-1,fins);
-    component(140,313,37,37,5,black,'',-1,(x,y)=>disk(ctx,x+18,y+18,17,steel));
-    for(const y of [239,322]) component(46,y,44,10,10,black);
-    for(let i=0;i<5;i++) component(194+i*18,345,15,11,8,black);
+    if(!board) {
+      extrude(box(-4,-4,488,332),-5,10,'#a2b1bc',steel);
+      for(const x of [39,175,311]) component(x,161,130,150,6,'#222b30',x===175?'Li-ion':'');
+      for(const x of [6,449]) component(x,164,25,141,7,black,'',-1,fins);
+    }
+    shape=[[4,7],[475,7],[475,119],[410,119],[410,145],[62,145],[62,118],[4,118]];
+    for(const y of [21,54,87]) component(0,y,37,23,8,steel,'',-1,metal);
+    component(440,24,38,22,8,steel,'',-1,metal);
+    component(150,27,87,90,9,'#303e49','M5',part===1?1:0);
+    for(const y of [27,75]) component(244,y,39,42,8,black,'DRAM',2);
+    for(const x of [320,375]) component(x,45,48,61,6,black,'NAND',3);
+    for(const x of [54,80,106]) for(let i=0;i<4;i++) component(x,22+i*25,18,17,6,i%2?black:'#59666b');
+    for(const x of [85,310,362]) component(x,125,42,12,5,black,'',-1,fins);
   } else {
-    shape=[[0,0],[425,0],[425,20],[353,117],[425,219],[425,232],[267,232],[267,245],[47,245],[47,232],[0,232]];
-    component(-9,-5,10,254,27,steel);
-    for(let i=0;i<4;i++) component(0,15+i*53,40,39,17,steel,'',-1,metal);
-    component(150,64,103,103,8,'#286451','GA102',0,(x,y)=>{
-      metal(x+14,y+14,75,75);rect(ctx,x+17,y+17,69,69,'#39475a');
-      for(let i=0;i<16;i++) for(const offset of [5,94]) rect(ctx,x+6+i*6,y+offset,3,4,gold);
+    shape=box(75,5,388,217);
+    extrude(box(2,5,52,218),0,5,'#293639');
+    extrude(box(105,230,302,29),0,5,'#293639');
+    surface(0,()=>{
+      for(let i=0;i<82;i++) if(i!==11) rect(ctx,114+i*3,246,2.4,13,gold);
+      for(const y of [38,150]) rect(ctx,54,y,21,24,'#a19875');
+      rect(ctx,189,222,130,8,'#a19875');
     });
-    for(const x of [107,261]) for(let i=0;i<4;i++) component(x,46+i*36,36,30,5,black,'G6X',1);
-    for(const y of [14,177]) component(182,y,37,32,5,black,'G6X',1);
-    for(const x of [65,311]) for(let i=0;i<9;i++) {
-      component(x,10+i*24,19,19,11,'#647072','R22',2);
-      component(x+22,12+i*24,10,15,5,black,'',2);
-    }
-    component(339,4,47,23,21,black,'12 PIN',2);
-  }
-  extrude(shape,0,5,device===0?'#23483f':'#212e31','#a5b8a5');
-  surface(0,()=>{
-    ctx.beginPath();shape.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();ctx.clip();
-    // Bundled traces and passive parts illustrate board density, not electrical routing.
-    for(let i=0;i<85;i++) {
-      const x=i*83%width,y=i*37%height;
-      for(let j=0;j<4;j++) {
-        const row=y+j*1.7;
-        ctx.beginPath();ctx.moveTo(x,row);ctx.lineTo(x+23,row);ctx.lineTo(x+38,row+15);ctx.lineTo(x+78,row+15);
-        ctx.strokeStyle='#49605b';ctx.lineWidth=.6;ctx.stroke();disk(ctx,x,row,.8,gold);
-      }
-    }
-    for(let i=0;i<120;i++) {
-      const x=(i*73)%width,y=(i*113)%height;
-      for(let j=0;j<5;j++) {
-        rect(ctx,x,y+4*j,6,2.3,steel);rect(ctx,x+1,y+j*4,4,2.3,i%2?'#9d825a':'#091314');
-      }
-    }
-    for(const x of [11,width-12]) for(const y of [12,height-15]) {
-      disk(ctx,x,y,6,gold);disk(ctx,x,y,3.6,'#111a1b');
-    }
-    if(device===2) for(let i=0;i<82;i++) if(i!==11) rect(ctx,50+i*2.6,231,2,14,gold);
-  });
-  parts.sort((a,b)=>a.depth-b.depth);
-  for(const {x,y,w,h,d,color,label,id,paint} of parts) {
-    const active=board && id===part;
-    const face=extrude(box(x,y,w,h),d,d,color);
-    surface(d,()=>{
-      if(paint) paint(x,y,w,h);
-      if(active) {
-        rect(ctx,x,y,w,h,'#ffab4840');ctx.strokeStyle='#ffc577';ctx.lineWidth=2.5;ctx.strokeRect(x,y,w,h);
-      }
-      if(label) textAt(ctx,label,x+w/2,y+h/2+3,label==='AM4'?'#142625':'#e3e7e2',Math.min(13,w*1.32/label.length));
+    component(-4,0,9,232,27,steel);
+    for(let i=0;i<4;i++) component(4,15+i*53,40,39,17,steel,'',-1,metal);
+    component(213,63,104,104,8,'#286451','GB202',0,(x,y)=>{
+      metal(x+12,y+12,80,80);rect(ctx,x+15,y+15,74,74,'#39475a');
+      for(let i=0;i<16;i++) for(const offset of [5,95]) rect(ctx,x+6+i*6,y+offset,3,4,gold);
     });
-    if(main && board && id>=0) {
-      const region=new Path2D();
-      face.forEach(([px,py])=>region.lineTo(px,py));region.closePath();
-      targets.push({part:id,path:region});
+    for(const x of [172,323]) for(let i=0;i<4;i++) component(x,47+i*35,35,29,5,black,'G7',1);
+    for(const y of [18,176]) for(let i=0;i<4;i++) component(202+i*33,y,28,35,5,black,'G7',1);
+    for(const x of [87,128,369,410]) for(let i=0;i<8;i++) {
+      component(x,15+i*25,18,18,9,'#637073','R22',2);
+      component(x+21,17+i*25,10,14,4,black,'',2);
+    }
+    component(441,38,23,64,18,black,'',2,fins);
+  }
+  if (board || opened) drawBoard();
+  else drawCover();
+
+  function drawBoard() {
+    extrude(shape,0,5,device===0?'#23483f':'#212e31','#a5b8a5');
+    surface(0,()=>{
+      ctx.beginPath();shape.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();ctx.clip();
+      // Bundled traces and passive parts illustrate board density, not electrical routing.
+      for(let i=0;i<85;i++) {
+        const x=i*83%width,y=i*37%height;
+        for(let j=0;j<4;j++) {
+          const row=y+j*1.7;
+          ctx.beginPath();ctx.moveTo(x,row);ctx.lineTo(x+23,row);ctx.lineTo(x+38,row+15);ctx.lineTo(x+78,row+15);
+          ctx.strokeStyle='#49605b';ctx.lineWidth=.6;ctx.stroke();disk(ctx,x,row,.8,gold);
+        }
+      }
+      for(let i=0;i<120;i++) {
+        const x=(i*73)%width,y=(i*113)%height;
+        for(let j=0;j<5;j++) {
+          rect(ctx,x,y+4*j,6,2.3,steel);rect(ctx,x+1,y+j*4,4,2.3,i%2?'#9d825a':'#091314');
+        }
+      }
+      for(const x of [11,width-12]) for(const y of [12,height-15]) {
+        disk(ctx,x,y,6,gold);disk(ctx,x,y,3.6,'#111a1b');
+      }
+      if(device===1) rect(ctx,141,18,151,111,'#407869');
+    });
+    parts.sort((a,b)=>a.depth-b.depth);
+    for(const {x,y,w,h,d,color,label,id,paint} of parts) {
+      const active=board && id===part;
+      const face=extrude(box(x,y,w,h),d,d,color);
+      surface(d,()=>{
+        if(paint) paint(x,y,w,h);
+        if(active) {
+          rect(ctx,x,y,w,h,'#ffab4840');ctx.strokeStyle='#ffc577';ctx.lineWidth=2.5;ctx.strokeRect(x,y,w,h);
+        }
+        if(label) textAt(ctx,label,x+w/2,y+h/2+3,'#e3e7e2',Math.min(13,w*1.32/label.length));
+      });
+      if(main && board && id>=0) {
+        const region=new Path2D();
+        face.forEach(([px,py])=>region.lineTo(px,py));region.closePath();
+        targets.push({part:id,path:region});
+      }
     }
   }
-  if(board || opened) return;
-  const z=device===1?48:32;
-  extrude(box(0,0,width,height),z,device===2?32:12,'#344248',steel);
-  surface(z,()=>{
-    if(device===0) {
-      ctx.beginPath();ctx.roundRect(3,3,504,229,19);ctx.fillStyle='#b3c4c0';ctx.fill();
-      rect(ctx,50,3,66,229,'#0e1319');
-      for(let i=0;i<3;i++) lens(59,18+i*59,47);
-      disk(ctx,82,209,8,'#f4e7bd');textAt(ctx,'G',264,130,'#576967',36);
-    } else if(device===1) {
-      rect(ctx,9,9,274,347,'#172429');
-      for(const y of [77,200]) fan(217,y,52);
-      fan(82,106,61);fins(20,278,248,62);textAt(ctx,'ATX',80,235,steel,20);
-    } else {
-      fins(7,7,536,231);fan(122,122,102);
-      for(const sign of [1,-1]) polygon(ctx,[[157,0],[193,0],[395,245],[358,245]].map(([x,y])=>[x,sign===1?y:245-y]),steel);
-      rect(ctx,365,101,153,43,black);textAt(ctx,'RTX 3080',440,129,'#ecf4f3',22);
-    }
-  });
+
+  function drawCover() {
+    const z=device===1?23:32;
+    extrude(box(0,0,width,height),z,device===2?32:12,device===1?'#abbcc6':'#344248',steel);
+    surface(z,()=>{
+      if(device===0) {
+        ctx.beginPath();ctx.roundRect(2,2,506,231,19);ctx.fillStyle='#e8894a';ctx.fill();
+        ctx.beginPath();ctx.roundRect(13,12,145,211,20);ctx.fillStyle='#c76b31';ctx.fill();
+        for(const [x,y] of [[20,21],[20,98],[83,60]]) lens(x,y,66);
+        disk(ctx,44,196,12,'#f4e7bd');disk(ctx,126,196,11,black);
+        ctx.beginPath();ctx.roundRect(169,13,325,209,19);ctx.fillStyle='#ee9b62';ctx.fill();
+      } else if(device===1) {
+        rect(ctx,17,4,446,9,black);
+        for(let row=0;row<6;row++) for(let col=0;col<14;col++) {
+          if(row===5 && col>3 && col<10) continue;
+          rect(ctx,39+col*29,26+row*26,26,23,black);
+        }
+        rect(ctx,155,156,171,23,black);
+        rect(ctx,151,191,178,122,'#7e929e');rect(ctx,153,193,174,118,'#b3c5cd');
+        for(const x of [10,446]) fins(x,24,24,156);
+      } else {
+        fins(7,7,536,246);
+        for(const x of [122,428]) fan(x,130,107);
+        rect(ctx,237,7,76,246,'#242f34');textAt(ctx,'RTX 5090',275,134,'#ecf4f3',14);
+      }
+    });
+  }
 }

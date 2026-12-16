@@ -77,12 +77,18 @@ function deviceArt(canvas, device, level, detail = 0, opened = false, diced = fa
       slab(-48,-17,70,64,43,24,...copper);
       for (const x of [28,50]) for (let i=0;i<4;i++) slab(x,-22,58+i*7,15,46,7,...glass);
       textAt(ctx,'GPU',331,145);textAt(ctx,'HBM',445,150);
-    } else if (kind === 'cpu' || kind === 'sram') {
-      slab(-35,-25,49,70,50,25,...glass);
-      slab(-66,-43,111,132,86,19,'#b5c7bd','#6c8880','#526d65','#dcebe0');
-      textAt(ctx,'散热顶盖',360,95);
-      textAt(ctx,kind === 'sram' ? '含缓存的 CPU 裸片' : 'CPU 裸片',360,207);
-    } else if (kind === 'cis' || kind === 'mobileDram' || kind === 'nand' || kind === 'ssd') {
+    } else if (['cpu','sram','unifiedDram'].includes(kind)) {
+      const memory = kind === 'unifiedDram';
+      slab(-55,-34,46,72,68,30,...(memory?glass:copper));
+      for (const y of [-34,3]) slab(25,y,42,29,31,26,...(memory?copper:glass));
+      textAt(ctx,kind==='sram'?'M5 · SRAM':'M5',320,177);
+      textAt(ctx,'DRAM',455,137);
+    } else if (kind === 'soc' || kind === 'mobileDram') {
+      slab(-44,-33,39,88,66,16,...(kind==='soc'?copper:glass));
+      slab(-39,-28,114,78,56,17,...(kind==='soc'?glass:copper));
+      textAt(ctx,'LPDDR5X',360,99);
+      textAt(ctx,'A19 Pro',360,209);
+    } else if (kind === 'cis' || kind === 'nand' || kind === 'ssd') {
       slab(-44,-33,39,88,66,16,...copper);
       const stacked = kind === 'nand' || kind === 'ssd';
       for (let i=0;i<(stacked?4:1);i++) slab(-33,-24,67+i*9,66,48,10,...glass);
@@ -102,7 +108,7 @@ function deviceArt(canvas, device, level, detail = 0, opened = false, diced = fa
   }
 
   if (level === 3) {
-    const isArray = ['desktopDram','mobileDram','gddr','hbm','nand','ssd','cis','sram'].includes(kind);
+    const isArray = ['unifiedDram','mobileDram','gddr','hbm','nand','ssd','cis','sram'].includes(kind);
     ctx.save();ctx.translate(245,210);ctx.rotate(-.25);ctx.scale(1,.67);
     const grad = ctx.createLinearGradient(-150,-140,155,120);
     ['#487d78','#80c4a2','#6394a8','#aa80a9','#dea66d'].forEach((color,i) => grad.addColorStop(i/4,color));
@@ -168,7 +174,7 @@ function deviceArt(canvas, device, level, detail = 0, opened = false, diced = fa
       for (let j=0;j<7;j++) rect(ctx,193+j*43,129+i*47,26,14,blue);
     }
     for (const x of [234,365,492]) rect(ctx,x,117,10,177,orange);
-  } else if (['desktopDram','mobileDram','gddr'].includes(kind)) {
+  } else if (['unifiedDram','mobileDram','gddr'].includes(kind)) {
     rect(ctx,167,266,386,8,blue);
     for (const x of positions) {
       rect(ctx,x-16,227,32,56,orange);
@@ -320,7 +326,7 @@ function compareProcess(index) {
   get('compute-story').textContent = chip.story;
   const logic = [chip.name,chip.goal,chip.make,chip.test];
   const storage = [...memories[index]];
-  if(index===1) storage[0]=['LPDDR5 手机内存','DDR4 电脑内存','GDDR6X 显存'][state.device];
+  if(index===1) storage[0]=['LPDDR5X 手机内存','M5 统一内存','GDDR7 显存'][state.device];
   if(index===3) storage[0]+='（扩展示例）';
   get('process-pair').innerHTML = [logic,storage].map(([name,goal,make,test]) =>
     `<article><strong>${name}</strong><h4>${goal}</h4><b>如何加工</b><p>${make}</p><b>怎样检验</b><p>${test}</p></article>`).join('');
@@ -370,7 +376,7 @@ function renderExplore() {
   const active = state.level === 1 ? state.part : state.packageMode;
   get('level-options').innerHTML = options ? pills(options,active) : '';
   const details = [
-    state.opened ? '外壳已打开，可以继续查看电路板。' : '',
+    state.opened ? '内部结构已展开，可以继续查看电路板。' : '',
     partDescription,
     state.packageMode === 2 ? '继续放大将追踪 HBM 堆叠里的存储裸片。' : '',
     state.diced ? '示意图中的裸片已经与晶圆分离。' : '',
@@ -387,7 +393,7 @@ function renderExplore() {
     (labels ? `<ul class="structure-key" aria-label="图中结构">${labels.map(name=>`<li>${name}</li>`).join('')}</ul>` : '');
   get('level-back').disabled = state.level === 0;
   get('level-next').textContent = [
-    state.opened ? '查看电路板' : '拆开外壳',selectedKind === 'sram' ? '查看缓存所在封装' : `查看${partName}封装`,`查看${routeName}晶圆`,
+    state.opened ? '查看电路板' : ['拆开外壳','打开底盖','取下散热器'][state.device],selectedKind === 'sram' ? '查看缓存所在封装' : `查看${partName}封装`,`查看${routeName}晶圆`,
     state.diced ? '放大内部结构' : '切割裸片','进入虚拟实验室'
   ][state.level];
   get('device-view').setAttribute('aria-label',`${copy[0]}结构图${labels ? `，${labels.join('、')}` : ''}`);
