@@ -23,6 +23,14 @@
 .compare{margin:38px 0 22px;scroll-margin-top:100px}
 .compare h3{font-size:clamp(1.25rem,2.1vw,1.7rem)}
 .compare>p{color:var(--muted);margin:8px 0 16px}
+.cuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cuts article{background:white;border:1px solid #d4dfd6;border-radius:10px;overflow:hidden}
+.cuts h4,.cuts p{margin:15px 17px}
+.cuts p{font-size:.94rem;color:#364e42}
+.cuts b{color:#145034}
+.cuts canvas{display:block;width:100%;background:#102820}
+.compare .cut-caption{font-size:.83rem}
+@media(max-width:850px){.cuts{grid-template-columns:1fr}.cuts canvas{max-width:440px;margin:auto}}
 .choice-title{margin:24px 0 10px;font-size:1rem}
 #compute-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #compute-options button{padding:14px;border-radius:10px;background:#fff;color:var(--ink);border:1px solid #c8d7cd;text-align:left}

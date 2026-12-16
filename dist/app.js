@@ -207,6 +207,71 @@ function deviceArt(canvas, device, level, detail = 0, opened = false, diced = fa
   }
 }
 
+function drawSection(canvas, index) {
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2,2);
+  const copper = '#f1b36d', silicon = '#447e69', gate = '#99d6ff';
+  const block = (x,y,w,h,color) => rect(ctx,x,y,w,h,color);
+  const label = (name,x,y,color='#e4f3e9') => textAt(ctx,name,x,y,color,13);
+  block(15,177,290,36,silicon);
+  label('硅衬底',160,201);
+  function transistor(x) {
+    block(x-29,177,22,9,'#a4e7b4');
+    block(x+7,177,22,9,'#a4e7b4');
+    block(x-11,173,22,4,'#fff6c9');
+    block(x-10,154,20,19,gate);
+  }
+  if(index===0) {
+    block(15,37,290,110,'#29443f');
+    label('多层金属线',82,25,copper);
+    label('层间通孔',230,25);
+    for(const x of [70,160,250]) transistor(x);
+    for(const [x,y,w] of [[30,46,135],[190,46,97],[48,87,80],[150,87,123],[30,126,43],[85,126,79],[174,126,62],[248,126,42]]) {
+      block(x,y,w,9,copper);
+    }
+    for(const [x,y,h] of [[52,55,32],[201,55,32],[52,96,30],[200,96,30],[52,135,42],[88,135,42],[160,135,19],[178,135,42],[232,135,42],[268,135,42]]) {
+      block(x-3,y,6,h,copper);
+    }
+    block(230,30,1,41,'#cfe1da');block(205,70,26,1,'#cfe1da');
+    label('栅极',117,166,gate);
+  } else if(index===1) {
+    label('外电极',61,24,copper);
+    label('薄介质',160,24,'#f5efaf');
+    label('内电极',259,24,gate);
+    for(const x of [62,160,258]) {
+      transistor(x-18);
+      block(x-4,128,8,49,copper);
+      block(x-26,37,52,94,copper);
+      block(x-20,37,40,88,'#f5efaf');
+      block(x-16,37,32,84,gate);
+      block(x-10,37,20,78,'#18362e');
+      for(const y of [58,82,106]) label('−',x,y,gate);
+    }
+    label('电容',111,82);
+    label('开关',100,166,gate);
+  } else {
+    label('字线',59,25,copper);
+    label('电荷俘获层',160,25,'#f5efaf');
+    label('垂直沟道',260,25,gate);
+    block(20,45,280,126,'#324c47');
+    for(let i=0;i<6;i++) block(20,49+21*i,280,10,copper);
+    for(const x of [105,213]) {
+      block(x-22,35,44,142,'#f5efaf');
+      block(x-12,35,24,142,gate);
+      block(x-6,35,12,142,'#203833');
+      for(let i=0;i<6;i++) {
+        for(const side of [-17,17]) disk(ctx,x+side,54+21*i,3,'#9a582c');
+      }
+    }
+    ctx.strokeStyle='#fff';ctx.lineWidth=1.5;
+    ctx.strokeRect(77,86,56,20);
+    block(133,95,23,1,'white');
+    block(156,83,91,25,'#142d27');
+    label('一个单元',201,101);
+  }
+}
+document.querySelectorAll('.cuts canvas').forEach(drawSection);
+
 const memories = [
   ['SRAM 缓存','六个晶体管锁存一位','通常和处理器共用 CMOS 工艺。将六个晶体管排成重复单元，用局部互连组成反馈回路。','相邻晶体管的阈值差异会影响读写稳定性。降低电压，测试哪些位最先出错。'],
   ['DRAM 内存','一个晶体管配一个电容','先做访问晶体管，再刻出又深又窄的电容孔。用原子层沉积让高介电常数薄膜均匀覆盖孔壁，在有限面积内储存更多电荷。','孔底过窄会减小电容，介质缺陷会加快漏电。写入后延长刷新间隔，测量数据能保持多久。'],

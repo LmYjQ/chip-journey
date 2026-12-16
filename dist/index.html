@@ -17,7 +17,7 @@
   <div class="wrap top-inner">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i></span><span>芯片制造图谱<small>SILICON ATLAS</small></span></a>
     <nav aria-label="主导航"><a href="#explore">拆解探索</a><a href="#fabrication">晶圆制造</a><a href="#inspection">检测技术</a></nav>
-    <div class="release-group"><a class="button header-lab" href="#lab">进入实验室</a><div class="release"><b>v1.3.0</b> · 更新于<time datetime="2026-12-15T17:08:00+08:00">2026-12-15 17:08 北京时间</time></div></div>
+    <div class="release-group"><a class="button header-lab" href="#lab">进入实验室</a><div class="release"><b>v1.4.0</b> · 更新于<time datetime="2026-12-16T16:03:00+08:00">2026-12-16 16:03 北京时间</time></div></div>
   </div>
 </header>
 <main id="main">
@@ -58,7 +58,26 @@
         </div>
       </div>
     </div>
-    <section class="compare" id="compare"><h3>计算芯片和存储芯片，制造时差在哪？</h3>
+    <section class="compare" id="compare"><h3>从硅晶圆开始，CPU、内存和固态硬盘分别做出了什么？</h3>
+      <p>三者的核心芯片通常都从硅晶圆开始。晶圆厂在硅表面和内部加工器件，再反复沉积薄膜、光刻、刻蚀和填充。每一层的图案、材料和连接方式，共同决定芯片能做什么。</p>
+      <div class="cuts">
+        <article><h4>CPU · 逻辑电路</h4><canvas width="640" height="452" role="img" aria-label="硅表面的晶体管通过接触孔连接上方多层金属线"></canvas>
+          <p><b>上面一层层的是导线。</b>在硅表面附近形成晶体管，栅极控制源极和漏极之间的电流。绝缘层把金属线隔开，填入金属的通孔只在需要的位置接通上下两层。</p>
+          <p>沿着一条线看，一个晶体管的输出能控制另一个晶体管的栅极。这样连成逻辑门，再组合成加法器。多一层布线，就多一层可用的连接空间。</p></article>
+        <article><h4>内存条 · DRAM 颗粒</h4><canvas width="640" height="452" role="img" aria-label="每个访问晶体管接一个高而窄的电容，电容由两层电极夹着介质组成"></canvas>
+          <p><b>竖起来的是存电荷的电容。</b>典型 DRAM 用一个访问晶体管和一个电容存一位。先做晶体管，再刻出深孔，沿孔壁依次形成电极、绝缘介质和另一侧电极。</p>
+          <p>把电容做高，就能在相同占地内增加电极相对面积，存下更多电荷。电荷会逐渐泄漏，所以要定期刷新。一个电容做得再高，仍服务于这一位。</p></article>
+        <article><h4>固态硬盘 · 3D NAND 闪存</h4><canvas width="640" height="452" role="img" aria-label="多层字线围绕垂直沟道，各高度形成独立的存储单元"></canvas>
+          <p><b>沿高度一层层排列的是存储单元。</b>先交替沉积薄膜，再向下刻出贯穿多层的深孔，沿孔壁形成存储薄膜和垂直沟道。每层字线围住一段沟道，控制一个存储单元。</p>
+          <p>被困在绝缘层中的电荷会改变晶体管导通所需的电压，断电后仍能保留数据。增加有效字线层数，一条垂直串就能容纳更多单元。</p></article>
+      </div>
+      <p class="cut-caption">典型局部剖面，尺寸与层数已简化。三者都有金属互连，图中突出各自最有代表性的结构。</p>
+      <h4 class="choice-title">一片晶圆、几层薄膜、几片芯片，怎么区分？</h4>
+      <p>晶圆是加工时用的整片硅。上图的各层是在同一块裸片内逐步做出来的。晶圆测试后切成许多裸片，再把多片裸片上下叠在一个封装里，就是另一种堆叠，例如 HBM。一个 SSD 闪存封装可以同时有这两种堆叠。</p>
+      <p>内存条和 SSD 还包括电路板等部件。机械硬盘（HDD）把数据写在磁性盘片上，其中的控制芯片才来自晶圆。</p>
+      <a href="https://newsroom.lamresearch.com/2015-07-13-Lam-Research-Launches-Flex-TM-G-Series-for-High-Aspect-Ratio-Dielectric-Etch" target="_blank" rel="noopener">工艺资料 · DRAM 电容孔与 3D NAND 沟道孔 ↗</a>
+      <details class="reference"><summary>继续比较 CPU、GPU、NPU 架构与四种存储工艺</summary>
+      <div class="detail-inner">
       <p>以手机拍照为例，看看三种处理器怎样分工。它们可以集成在同一颗 SoC 里，也可以各自做成芯片。</p>
       <h4 class="choice-title">计算芯片 · 选择一种典型结构</h4>
       <div id="compute-options" aria-label="选择计算架构"></div>
@@ -68,6 +87,7 @@
       <p class="process-note">CPU、GPU 和 NPU 可以采用同一种 CMOS 制程。三者的差异主要体现在晶体管组成哪些电路、如何布线和供电。存储器的工艺还取决于用什么结构保存一位数据。</p>
       <div id="process-pair" aria-live="polite"></div>
       <a href="https://docs.cloud.google.com/tpu/docs/system-architecture-tpu-vm" target="_blank" rel="noopener">架构资料 · CPU、GPU 与 TPU ↗</a>　<a href="https://www.lamresearch.com/product/flex-product-family/" target="_blank" rel="noopener">工艺资料 · 介质刻蚀 ↗</a>
+      </div></details>
     </section>
     <details class="reference"><summary>存储原理速查与 CMOS 反相器实验</summary><div id="memory-table"></div><div id="logic-demo" class="logic-demo"><div><h3>试试 CMOS 反相器</h3><p>反相器用一个 PMOS 和一个 NMOS 完成 NOT 运算。</p></div><button class="button outlined" id="logic-toggle" type="button">切换输入</button><p id="logic-output" aria-live="polite"></p></div></details>
   </section>
