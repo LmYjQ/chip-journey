@@ -10,14 +10,16 @@
 <script defer src="content.js"></script>
 <script defer src="hardware.js"></script>
 <script defer src="app.js"></script>
+<link rel="stylesheet" href="tour.css">
+<script defer src="tour.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到内容</a>
 <header class="top" id="top">
   <div class="wrap top-inner">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i></span><span>芯片制造图谱<small>SILICON ATLAS</small></span></a>
-    <nav aria-label="主导航"><a href="#explore">拆解探索</a><a href="#fabrication">晶圆制造</a><a href="#inspection">检测技术</a></nav>
-    <div class="release-group"><a class="button header-lab" href="#lab">进入实验室</a><div class="release"><b>v1.5.0</b> · 更新于<time datetime="2026-12-16T16:15:00+08:00">2026-12-16 16:15 北京时间</time></div></div>
+    <nav aria-label="主导航"><a href="#explore">拆解探索</a><a href="#fabrication">晶圆制造</a><a href="#fab-tour">3D 车间</a><a href="#inspection">检测技术</a></nav>
+    <div class="release-group"><a class="button header-lab" href="#lab">进入实验室</a><div class="release"><b>v1.6.0</b> · 更新于<time datetime="2026-12-19T22:32:00+08:00">2026-12-19 22:32 北京时间</time></div></div>
   </div>
 </header>
 <main id="main">
@@ -28,7 +30,7 @@
         <p class="eyebrow hero-label"><span></span> 半导体交互科普</p>
         <h1 id="hero-title">从手机到<br><em>晶体管</em></h1>
         <p>拆开手边的设备，深入纳米尺度。看看芯片如何被逐层制造，以及晶圆厂如何发现肉眼看不见的缺陷。</p>
-        <div class="hero-actions"><a href="#explore" class="button primary">开始拆解</a><a href="#lab" class="button secondary">试玩虚拟实验室</a></div>
+        <div class="hero-actions"><a href="#explore" class="button primary">开始拆解</a><a href="#fab-tour" class="button secondary">走进 3D 车间</a><a href="#lab" class="button secondary">试玩虚拟实验室</a></div>
       </div>
       <div class="hero-note"><b></b><span>硅晶圆<br><small>SILICON WAFER</small></span></div>
     </div>
@@ -94,6 +96,53 @@
   <section id="fabrication" class="section tinted">
     <div class="wrap">
       <div class="sectionhead"><div><p class="eyebrow">晶圆制造</p><h2>在整片晶圆上，逐层制造</h2></div><p>晶圆厂在一片硅上同时制造大量芯片。每一层都要在前一层的基础上加工、对准并检查。</p></div>
+      <section id="fab-tour" aria-labelledby="tour-title">
+        <div class="tour-heading"><h3 id="tour-title">跟着一片晶圆进刻蚀机</h3><span>3D 车间漫游</span></div>
+        <p>光刻已在胶上开出窗口。下一步，怎样把图形刻进下面的薄膜？跟着橙色标记，从高架轨道走到晶圆表面。</p>
+        <div class="tour-shell">
+          <div id="tour-stops" role="group" aria-label="跳转到指定工序"></div>
+          <div class="tour-grid">
+            <div class="tour-film">
+              <div id="tour-frame">
+                <canvas id="tour-view" aria-label="三维晶圆加工过程，拖动旋转视角" role="img"></canvas>
+                <div id="tour-tags" aria-hidden="true"></div>
+                <div class="tour-tools"><button aria-label="缩小模型">−</button><button aria-label="放大模型">＋</button><button>复位</button></div>
+                <span id="tour-hint">拖动旋转</span>
+              </div>
+              <div class="tour-bar">
+                <button id="tour-play">播放</button>
+                <input type="range" min="0" max="48" step="0.05" value="0" id="tour-time" aria-label="动画进度">
+                <output id="tour-clock">00:00 / 00:48</output>
+                <button id="tour-speed" aria-label="切换播放速度">1×</button>
+              </div>
+            </div>
+            <div class="tour-caption">
+              <div aria-live="polite"><div id="tour-place"></div><h4 id="tour-question"></h4><p id="tour-answer"></p></div>
+              <div class="tour-state"><span id="tour-status"></span><div id="tour-meter"><i></i></div></div>
+              <div class="tour-foot"><a id="tour-source" rel="noopener" target="_blank"></a>
+              <div><button id="tour-prev">上一站</button><button id="tour-next">下一站</button></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="tour-note" id="tour-note">原理示意，比例与节拍已简化。设备按功能分区，晶圆会多次往返各区。此处只追踪一次干法刻蚀的进片过程。</p>
+        <details class="reference"><summary>视频选段与设备资料</summary><div class="detail-inner">
+          <p>动画参考 JackieL1 的讲解，按工艺原理重新建模。点击时间可跳到 B 站对应片段。</p>
+          <div id="tour-links"></div>
+          <h4>从片尾查到的原始资料</h4>
+          <p>按片尾编号回查，点片名看出处，点资料名读原文。“整机”指《造芯整机全拆解》，“机械”指《半导体设备机械入门》。</p>
+          <ul class="tour-papers">
+          <li><a href="https://www.bilibili.com/video/BV1Gw1bzeEdu/?t=1046" target="_blank" rel="noopener">整机 50 [13]</a>　<a href="https://patents.google.com/patent/US11084505B2/en" target="_blank" rel="noopener">天车夹爪与卷带 · US11084505B2</a><br>夹爪合拢后托住盒顶凸缘，卷带收放完成升降。参见图 1 至 4 及说明。</li>
+          <li><a href="https://www.bilibili.com/video/BV1Gw1bzeEdu/?t=1051" target="_blank" rel="noopener">整机 50 [35]</a>　<a href="https://patents.google.com/patent/US6188323B1/en" target="_blank" rel="noopener">晶圆槽位扫描 · US6188323B1</a><br>开盒后要知道哪些槽有片、是否错位，才能决定薄叉进入的高度。</li>
+          <li><a href="https://www.bilibili.com/video/BV1ignG62Eec/?t=627" target="_blank" rel="noopener">机械 26 [1]</a>　<a href="https://patents.google.com/patent/US6375746B1/en" target="_blank" rel="noopener">真空锁与传输腔 · US6375746B1</a><br>真空锁隔开上片区和传输腔，压差合适后再开启连接阀。文献讨论多种架构。</li>
+          <li><a href="https://www.bilibili.com/video/BV1ignG62Eec/?t=632" target="_blank" rel="noopener">机械 26 [16]</a>　<a href="https://patents.google.com/patent/US7076920B2/en" target="_blank" rel="noopener">压差与门控 · US7076920B2</a><br>压力控制要区分舱内绝对压力与门内外压差。文献中的差压判断还用于回填后的外门。</li>
+          <li><a href="https://www.bilibili.com/video/BV1Gw1bzeEdu/?t=1051" target="_blank" rel="noopener">整机 50 [37]</a>　<a href="https://patents.google.com/patent/US7292428B2/en" target="_blank" rel="noopener">静电卡盘与顶针 · US7292428B2</a><br>顶针机构参与晶圆在卡盘与机械手之间的交接。此专利还涉及吸附状态检测。</li>
+          <li><a href="https://www.bilibili.com/video/BV1VPyszXEUY/?t=1060" target="_blank" rel="noopener">整机 25 [9]</a>　<a href="https://www.tel.com/news/product/2021/20210114_001.html" target="_blank" rel="noopener">东京电子 Episode UL · TEL 2021</a><br>机台可以把 4 至 12 个腔室排成相对的两列。网页展示的环绕式传输为另一种简化布局。</li>
+          <li><a href="https://www.bilibili.com/video/BV1VPyszXEUY/?t=1066" target="_blank" rel="noopener">整机 25 [18]</a>　<a href="https://doi.org/10.1063/1.326355" target="_blank" rel="noopener">离子辅助表面反应 · Coburn & Winters 1979</a><br>Coburn 与 Winters，1979。用于追溯离子辅助化学刻蚀的实验依据。仅核对书目信息，机理另据泛林资料核对。</li>
+          </ul>
+          <h4>独立核对资料</h4>
+          <p><a href="https://www.daifuku.com/daifuku-square/article/000999/" target="_blank" rel="noopener">大福 · 洁净室搬运</a>　<a href="https://www.brooks.com/solutions/vacuum-automation/" target="_blank" rel="noopener">Brooks · 真空传输</a>　<a href="https://newsroom.lamresearch.com/etch-essentials-semiconductor-manufacturing/?blog=true" target="_blank" rel="noopener">泛林 · 等离子体刻蚀</a></p>
+        </div></details>
+      </section>
       <div class="stage-grid" id="stage-grid"></div>
       <h3 class="subheading">九种基础工艺</h3>
       <div id="process-buttons" class="pills" aria-label="选择工艺"></div><div id="process-copy" class="process-copy" aria-live="polite"></div>
