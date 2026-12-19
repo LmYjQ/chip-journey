@@ -19,7 +19,7 @@
   <div class="wrap top-inner">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i></span><span>芯片制造图谱<small>SILICON ATLAS</small></span></a>
     <nav aria-label="主导航"><a href="#explore">拆解探索</a><a href="#fabrication">晶圆制造</a><a href="#fab-tour">3D 车间</a><a href="#inspection">检测技术</a></nav>
-    <div class="release-group"><a class="button header-lab" href="#lab">进入实验室</a><div class="release"><b>v1.6.0</b> · 更新于<time datetime="2026-12-19T22:32:00+08:00">2026-12-19 22:32 北京时间</time></div></div>
+    <div class="release-group"><a class="button header-lab" href="#lab">进入实验室</a><div class="release"><b>v1.7.0</b> · 更新于<time datetime="2026-12-19T22:51:00+08:00">2026-12-19 22:51 北京时间</time></div></div>
   </div>
 </header>
 <main id="main">
@@ -97,9 +97,10 @@
     <div class="wrap">
       <div class="sectionhead"><div><p class="eyebrow">晶圆制造</p><h2>在整片晶圆上，逐层制造</h2></div><p>晶圆厂在一片硅上同时制造大量芯片。每一层都要在前一层的基础上加工、对准并检查。</p></div>
       <section id="fab-tour" aria-labelledby="tour-title">
-        <div class="tour-heading"><h3 id="tour-title">跟着一片晶圆进刻蚀机</h3><span>3D 车间漫游</span></div>
-        <p>光刻已在胶上开出窗口。下一步，怎样把图形刻进下面的薄膜？跟着橙色标记，从高架轨道走到晶圆表面。</p>
+        <div class="tour-heading"><h3 id="tour-title">从一根硅棒到一颗封装芯片</h3><span>3D 制造流水线</span></div>
+        <p>跟着橙色标记走过 25 站。看一层铜线怎样做出来，再跟着其中一颗逻辑裸片，与另一条产线上的 HBM 内存汇合。</p>
         <div class="tour-shell">
+          <div id="tour-chapters" role="group" aria-label="制造阶段"></div>
           <div id="tour-stops" role="group" aria-label="跳转到指定工序"></div>
           <div class="tour-grid">
             <div class="tour-film">
@@ -111,8 +112,8 @@
               </div>
               <div class="tour-bar">
                 <button id="tour-play">播放</button>
-                <input type="range" min="0" max="48" step="0.05" value="0" id="tour-time" aria-label="动画进度">
-                <output id="tour-clock">00:00 / 00:48</output>
+                <input type="range" min="0" max="200" step="0.05" value="0" id="tour-time" aria-label="动画进度">
+                <output id="tour-clock">00:00 / 03:20</output>
                 <button id="tour-speed" aria-label="切换播放速度">1×</button>
               </div>
             </div>
@@ -124,13 +125,22 @@
             </div>
           </div>
         </div>
-        <p class="tour-note" id="tour-note">原理示意，比例与节拍已简化。设备按功能分区，晶圆会多次往返各区。此处只追踪一次干法刻蚀的进片过程。</p>
+        <p class="tour-note" id="tour-note">以逻辑芯片与 HBM 合封为例。前段器件做简化演示，后段展开一层典型铜互连。实际制造会多次返回同一设备，反复清洗、量测和检测。设备剖面、光路、层数及节拍均按教学需要简化。</p>
         <details class="reference"><summary>视频选段与设备资料</summary><div class="detail-inner">
-          <p>动画参考 JackieL1 的讲解，按工艺原理重新建模。点击时间可跳到 B 站对应片段。</p>
+          <p>动画按设备原理重新建模。点击 JackieL1 视频时间跳转至 B 站选段。晶圆制备和电性测试等环节另附厂商资料。</p>
           <div id="tour-links"></div>
           <h4>从片尾查到的原始资料</h4>
           <p>按片尾编号回查，点片名看出处，点资料名读原文。“整机”指《造芯整机全拆解》，“机械”指《半导体设备机械入门》。</p>
           <ul class="tour-papers">
+          <li><a href="https://www.bilibili.com/video/BV1wQyxzzEeU/?t=1043" target="_blank" rel="noopener">整机 29 [15]</a>　<a href="https://patents.google.com/patent/US8282983B1/en" target="_blank" rel="noopener">多工位射频分配 · US8282983B1</a><br>同一反应腔内的四个工位可各自调整射频功率。动画用橙色标出一片晶圆随拨叉换位的过程。</li>
+          <li><a href="https://www.bilibili.com/video/BV1wQyxzzEeU/?t=1043" target="_blank" rel="noopener">整机 29 [19]</a>　<a href="https://patents.google.com/patent/US10378107B2/en" target="_blank" rel="noopener">分配腔与喷淋头 · US10378107B2</a><br>气体先进入分配腔，再从面板上的多个孔流出。动画缩减孔数，放大了间隙。</li>
+          <li><a href="https://www.bilibili.com/video/BV1uJ4L6fEtu/?t=1128" target="_blank" rel="noopener">整机 13 [5]</a>　<a href="https://patents.justia.com/patent/11199785" target="_blank" rel="noopener">涂胶显影机与曝光机接口 · US11199785B2</a><br>涂胶显影机通过接口向曝光机送片和取片。动画分别展开旋涂、软烘和曝光后显影。</li>
+          <li><a href="https://www.bilibili.com/video/BV1moxN6fEX8/?t=918" target="_blank" rel="noopener">整机 02 [7]</a>　<a href="https://patents.google.com/patent/EP2480936B1/en" target="_blank" rel="noopener">光源与收集镜 · EP2480936B1</a><br>激光照射锡滴形成等离子体，收集镜把部分辐射聚向中间焦点。光源和投影镜组分镜展示。</li>
+          <li><a href="https://www.bilibili.com/video/BV1ngyZzoEH9/?t=1070" target="_blank" rel="noopener">整机 39 [8]</a>　<a href="https://patents.google.com/patent/US5738574A/en" target="_blank" rel="noopener">多盘抛光机 · US5738574A</a><br>三个抛光位与一个装卸位围绕转架。三盘分步去铜是示例流程，设备还可配置为并行加工。</li>
+          <li><a href="https://www.bilibili.com/video/BV1ngyZzoEH9/?t=1074" target="_blank" rel="noopener">整机 39 [14]</a>　<a href="https://patents.google.com/patent/US7229340B2" target="_blank" rel="noopener">金属膜涡流监测 · US7229340B2</a><br>传感器用交变磁场在导电膜中激起涡流，借助响应变化监测去铜进度。</li>
+          <li><a href="https://www.bilibili.com/video/BV1ngyZzoEH9/?t=1074" target="_blank" rel="noopener">整机 39 [20]</a>　<a href="https://patents.google.com/patent/US10562148B2/en" target="_blank" rel="noopener">抛光均匀性控制 · US10562148B2</a><br>根据不同半径位置的膜厚信息调节压力。动画分开显示施压区域和传感器位置。</li>
+          <li><a href="https://www.bilibili.com/video/BV1551xzZETm/?t=1039" target="_blank" rel="noopener">整机 46 [16]</a>　<a href="https://patents.google.com/patent/US9425162B2/en" target="_blank" rel="noopener">热压键合头 · US9425162B2</a><br>加热和冷却结构集成在键合头内。动画以热压工艺为例，镜头中的四层存储裸片仅示意堆叠。</li>
+          <li><a href="https://www.bilibili.com/video/BV1Kx1WzkEkH/?t=1060" target="_blank" rel="noopener">整机 42 [19]</a>　<a href="https://patents.google.com/patent/US12068300B2/en" target="_blank" rel="noopener">中介层与封装基板 · US12068300B2</a><br>微凸点连接芯片和中介层，硅通孔向下引出，再通过较大的焊点连接封装基板。</li>
           <li><a href="https://www.bilibili.com/video/BV1Gw1bzeEdu/?t=1046" target="_blank" rel="noopener">整机 50 [13]</a>　<a href="https://patents.google.com/patent/US11084505B2/en" target="_blank" rel="noopener">天车夹爪与卷带 · US11084505B2</a><br>夹爪合拢后托住盒顶凸缘，卷带收放完成升降。参见图 1 至 4 及说明。</li>
           <li><a href="https://www.bilibili.com/video/BV1Gw1bzeEdu/?t=1051" target="_blank" rel="noopener">整机 50 [35]</a>　<a href="https://patents.google.com/patent/US6188323B1/en" target="_blank" rel="noopener">晶圆槽位扫描 · US6188323B1</a><br>开盒后要知道哪些槽有片、是否错位，才能决定薄叉进入的高度。</li>
           <li><a href="https://www.bilibili.com/video/BV1ignG62Eec/?t=627" target="_blank" rel="noopener">机械 26 [1]</a>　<a href="https://patents.google.com/patent/US6375746B1/en" target="_blank" rel="noopener">真空锁与传输腔 · US6375746B1</a><br>真空锁隔开上片区和传输腔，压差合适后再开启连接阀。文献讨论多种架构。</li>
@@ -140,6 +150,7 @@
           <li><a href="https://www.bilibili.com/video/BV1VPyszXEUY/?t=1066" target="_blank" rel="noopener">整机 25 [18]</a>　<a href="https://doi.org/10.1063/1.326355" target="_blank" rel="noopener">离子辅助表面反应 · Coburn & Winters 1979</a><br>Coburn 与 Winters，1979。用于追溯离子辅助化学刻蚀的实验依据。仅核对书目信息，机理另据泛林资料核对。</li>
           </ul>
           <h4>独立核对资料</h4>
+          <p><a href="https://www.sumcosi.com/english/products/process/" target="_blank" rel="noopener">SUMCO · 硅片制造</a>　<a href="https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps" target="_blank" rel="noopener">ASML · 芯片制造工序</a>　<a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers" target="_blank" rel="noopener">ASML · 光源与激光</a>　<a href="https://newsroom.lamresearch.com/Tech-Brief-Elements-of-Electroplating" target="_blank" rel="noopener">泛林 · 电镀</a>　<a href="https://www.advantest.com/en/semiconductor-basics/wafer-inspection/" target="_blank" rel="noopener">爱德万 · 晶圆测试</a>　<a href="https://www.disco.co.jp/eg/solution/library/dicing/basic.html" target="_blank" rel="noopener">DISCO · 刀片划片</a>　<a href="https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm" target="_blank" rel="noopener">台积电 · CoWoS</a>　<a href="https://www.advantest.com/en/about/business/" target="_blank" rel="noopener">爱德万 · 封装终测</a></p>
           <p><a href="https://www.daifuku.com/daifuku-square/article/000999/" target="_blank" rel="noopener">大福 · 洁净室搬运</a>　<a href="https://www.brooks.com/solutions/vacuum-automation/" target="_blank" rel="noopener">Brooks · 真空传输</a>　<a href="https://newsroom.lamresearch.com/etch-essentials-semiconductor-manufacturing/?blog=true" target="_blank" rel="noopener">泛林 · 等离子体刻蚀</a></p>
         </div></details>
       </section>

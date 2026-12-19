@@ -245,6 +245,7 @@ window.buildFab = function(el){
   [[0,1.58,0],5.85,4.38,.29,.25],
   [[0,1.49,0],7.85,5.5,.41,.43]
  ];
+ const line=window.processLine({T,scene,v,group,box,drum,ring,dot,item,mat,batch,boltCircle,white,light,steel,slate,black,teal,mint,gold,blue,silicon,smooth,PI,sin,cos});
  let current=-1,phase=0,dx=0,dy=0,zoom=1,width=0,height=0;
  const tags=Array.from({length:3},()=>{const node=document.createElement('span');el('tags').append(node);return node});
  function label(items){
@@ -260,15 +261,22 @@ window.buildFab = function(el){
    node.style.left=Math.max(51,Math.min(width-51,u))+'px';node.style.top=b+'px'
   })
  }
- function draw(i,p){
-  if(i!==current){dx=dy=0;zoom=1}
-  current=i;phase=p;
+ function draw(n,p){
+  const i=n>=9&&n<=14?n-9:-1;
+  if(n!==current){dx=dy=0;zoom=1}
+  current=n;phase=p;
   if(!width||!height)return;
-  const [at,w,h,az,elev]=shots[i],aspect=width/height;
+  const [at,w,h,az,elev]=i<0?line.view(n):shots[i],aspect=width/height;
   const sy=Math.max(w/aspect,h)/zoom/2,angle=az+dx,pitch=Math.max(.09,Math.min(1.53,elev+dy));
   cam.left=-sy*aspect;cam.right=sy*aspect;cam.top=sy;cam.bottom=-sy;
   cam.position.copy(v(...at)).addScaledVector(v(sin(angle)*cos(pitch),sin(pitch),cos(angle)*cos(pitch)),30);
   cam.lookAt(...at);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+  line.root.visible=i<0;
+  if(i<0){
+   fab.visible=cell.visible=cut.visible=false;
+   const labels=line.draw(n,p);
+   renderer.render(scene,cam);label(labels);return
+  }
   fab.visible=i<4;hall.visible=i===0;front.visible=i<2;back.visible=i===0||i===3;
   lock.position.z=i===2?0:-2.4;deck.visible=i!==2;cell.visible=i===4;cut.visible=i===5;
   const f=(a,b)=>smooth(p,a,b);
